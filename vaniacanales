@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vania Canales Cea - Currículum Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #334155;
+        }
+
+        .animated-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animated-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-connector {
+            position: absolute;
+            top: 2.5rem; /* 40px */
+            bottom: -1.25rem; /* -20px */
+            left: 0.9375rem; /* 15px */
+            width: 2px;
+            background-color: #E2E8F0;
+        }
+        
+        .timeline-item:last-child .timeline-connector {
+            display: none;
+        }
+
+        .timeline-dot {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .experience-header:hover .timeline-dot {
+            transform: scale(1.2);
+            background-color: #8B5CF6;
+        }
+        
+        .card-hover-effect {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.08), 0 4px 6px -2px rgba(139, 92, 246, 0.04);
+        }
+
+        .skill-bar-fill {
+            transform: translateX(-100%);
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .skill-bar.is-visible .skill-bar-fill {
+            transform: translateX(0);
+        }
+        
+        /* Estilos para el acordeón de experiencia */
+        .experience-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out, margin 0.5s ease-in-out;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-top: 0;
+        }
+
+        .experience-details.open {
+            max-height: 500px; /* Suficiente altura para el contenido */
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .chevron-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .open .chevron-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header class="bg-slate-50/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-slate-200">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-violet-600">V.C.</div>
+                <nav class="hidden md:flex space-x-8 text-slate-600">
+                    <a href="#perfil" class="hover:text-violet-600 transition-colors">Perfil</a>
+                    <a href="#experiencia" class="hover:text-violet-600 transition-colors">Experiencia</a>
+                    <a href="#competencias" class="hover:text-violet-600 transition-colors">Competencias</a>
+                    <a href="#contacto" class="hover:text-violet-600 transition-colors">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Principal (Hero) -->
+        <section id="home" class="min-h-screen flex items-center pt-20">
+            <div class="container mx-auto px-6 text-center">
+                <img src="https://placehold.co/150x150/f3e8ff/4c1d95?text=VC" 
+                     alt="Foto de Vania Canales" 
+                     class="w-40 h-40 md:w-48 md:h-48 rounded-full mx-auto mb-6 border-4 border-violet-500 object-cover shadow-lg"
+                     onerror="this.onerror=null;this.src='https://placehold.co/150x150/f3e8ff/4c1d95?text=VC';">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-800">Vania Canales Cea</h1>
+                <p class="text-xl md:text-2xl mt-4 text-violet-600 font-light mx-auto max-w-2xl">
+                    Ingeniera Financiera & Líder de Experiencias
+                </p>
+                <div class="mt-8">
+                    <a href="#experiencia" class="bg-violet-600 text-white font-bold py-3 px-8 rounded-full hover:bg-violet-700 transition-all card-hover-effect">
+                        Explorar mi Trayectoria
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Perfil Profesional -->
+        <section id="perfil" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl text-center animated-element">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-violet-600">Perfil Profesional</h2>
+                <p class="text-lg md:text-xl text-slate-600 leading-relaxed">
+                    Ingeniera Financiera con más de 8 años de experiencia combinada en los sectores de <strong>banca y turismo</strong>. Especialista en la gestión comercial, el desarrollo de relaciones a largo plazo con clientes y el cumplimiento de metas de alto nivel. Mi trayectoria me ha dotado de una sólida capacidad para la <strong>asesoría personalizada y la venta consultiva</strong>, habilidades que ahora aplico para diseñar y liderar experiencias de viaje únicas.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Sección Atributos Profesionales (Habilidades Blandas) -->
+        <section id="atributos" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-violet-600 animated-element">Atributos Profesionales</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 text-center card-hover-effect animated-element">
+                        <div class="flex justify-center mb-4">
+                            <svg class="h-12 w-12 text-violet-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">Liderazgo</h3><p class="text-slate-500 mt-2">Capacidad para guiar, motivar y acompañar grupos, asegurando el éxito de los objetivos comunes.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 text-center card-hover-effect animated-element" style="transition-delay: 100ms;">
+                        <div class="flex justify-center mb-4"><svg class="h-12 w-12 text-violet-500"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></div>
+                        <h3 class="text-xl font-bold text-slate-800">Comunicación Efectiva</h3><p class="text-slate-500 mt-2">Habilidad para transmitir ideas de forma clara, creando relaciones de confianza con clientes y equipos.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 text-center card-hover-effect animated-element" style="transition-delay: 200ms;">
+                        <div class="flex justify-center mb-4"><svg class="h-12 w-12 text-violet-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 01-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 013.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 013.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 01-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.572L16.5 21.75l-.398-1.178a3.375 3.375 0 00-2.456-2.456L12.5 18l1.178-.398a3.375 3.375 0 002.456-2.456L16.5 14.25l.398 1.178a3.375 3.375 0 002.456 2.456L20.25 18l-1.178.398a3.375 3.375 0 00-2.456 2.456z" /></svg></div>
+                        <h3 class="text-xl font-bold text-slate-800">Resolución de Problemas</h3><p class="text-slate-500 mt-2">Enfoque proactivo para solucionar incidencias, garantizando la satisfacción del cliente en todo momento.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 text-center card-hover-effect animated-element" style="transition-delay: 300ms;">
+                        <div class="flex justify-center mb-4"><svg class="h-12 w-12 text-violet-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg></div>
+                        <h3 class="text-xl font-bold text-slate-800">Orientación al Cliente</h3><p class="text-slate-500 mt-2">Pasión por entender y superar las necesidades del cliente, creando experiencias memorables.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Experiencia Laboral -->
+        <section id="experiencia" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-violet-600 animated-element">Experiencia Laboral</h2>
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="timeline-connector"></div>
+                    <!-- Item 1 -->
+                    <div class="timeline-item relative mb-8 animated-element">
+                        <div class="experience-header cursor-pointer pl-10 flex justify-between items-center">
+                            <div class="timeline-dot absolute left-0 top-1.5 w-8 h-8 bg-slate-200 rounded-full border-8 border-white"></div>
+                            <div>
+                                <p class="text-sm text-violet-600 font-semibold">Junio 2024 - Actualidad</p>
+                                <h3 class="text-xl font-bold text-slate-800 mt-1">Asesora de Viajes y Team Leader</h3>
+                                <p class="text-md text-slate-500">Orbitravel (Agencia Online)</p>
+                            </div>
+                            <svg class="chevron-icon h-6 w-6 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                        <div class="experience-details pl-10">
+                            <div class="bg-slate-50 p-6 rounded-lg border border-slate-200"><ul class="list-disc list-inside space-y-2 text-slate-600"><li>Asesoramiento experto y personalizado para la planificación de paquetes turísticos.</li><li>Diseño de experiencias de viaje a medida para garantizar una alta satisfacción.</li><li>Liderazgo y acompañamiento de grupos, coordinando logística y resolviendo incidencias.</li></ul></div>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="timeline-item relative mb-8 animated-element">
+                         <div class="experience-header cursor-pointer pl-10 flex justify-between items-center">
+                            <div class="timeline-dot absolute left-0 top-1.5 w-8 h-8 bg-slate-200 rounded-full border-8 border-white"></div>
+                            <div>
+                                <p class="text-sm text-violet-600 font-semibold">Octubre 2022 - Actualidad</p>
+                                <h3 class="text-xl font-bold text-slate-800 mt-1">Ejecutiva de Cuentas Banca Premier</h3>
+                                <p class="text-md text-slate-500">Banco de Crédito e Inversiones (BCI)</p>
+                            </div>
+                            <svg class="chevron-icon h-6 w-6 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                        <div class="experience-details pl-10">
+                            <div class="bg-slate-50 p-6 rounded-lg border border-slate-200"><ul class="list-disc list-inside space-y-2 text-slate-600"><li>Administración y rentabilización de una cartera de clientes de alto valor.</li><li>Cumplimiento de metas financieras mediante la venta de productos intangibles.</li><li>Entrega de asesorías financieras integrales y atención de requerimientos complejos.</li></ul></div>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="timeline-item relative mb-8 animated-element">
+                         <div class="experience-header cursor-pointer pl-10 flex justify-between items-center">
+                            <div class="timeline-dot absolute left-0 top-1.5 w-8 h-8 bg-slate-200 rounded-full border-8 border-white"></div>
+                            <div>
+                                <p class="text-sm text-violet-600 font-semibold">Diciembre 2020 – Octubre 2022</p>
+                                <h3 class="text-xl font-bold text-slate-800 mt-1">Ejecutiva de Cuentas Banca Personas</h3>
+                                <p class="text-md text-slate-500">Banco de Crédito e Inversiones (BCI)</p>
+                            </div>
+                            <svg class="chevron-icon h-6 w-6 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                        <div class="experience-details pl-10">
+                             <div class="bg-slate-50 p-6 rounded-lg border border-slate-200"><ul class="list-disc list-inside space-y-2 text-slate-600"><li>Captación de nuevos clientes y gestión de cartera para asegurar su crecimiento.</li><li>Venta de productos y servicios financieros, incluyendo créditos y seguros.</li></ul></div>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="timeline-item relative animated-element">
+                         <div class="experience-header cursor-pointer pl-10 flex justify-between items-center">
+                            <div class="timeline-dot absolute left-0 top-1.5 w-8 h-8 bg-slate-200 rounded-full border-8 border-white"></div>
+                            <div>
+                                <p class="text-sm text-violet-600 font-semibold">Abril 2019 – Diciembre 2020</p>
+                                <h3 class="text-xl font-bold text-slate-800 mt-1">Asistente Comercial</h3>
+                                <p class="text-md text-slate-500">Banco de Crédito e Inversiones (BCI)</p>
+                            </div>
+                            <svg class="chevron-icon h-6 w-6 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                        <div class="experience-details pl-10">
+                             <div class="bg-slate-50 p-6 rounded-lg border border-slate-200"><ul class="list-disc list-inside space-y-2 text-slate-600"><li>Gestión de campañas, atención a público y orientación en plataformas digitales.</li><li class="font-semibold text-violet-500">Logro: Fomento de la autoatención, disminuyendo el flujo presencial.</li><li class="font-semibold text-violet-500">Logro: Cumplimiento de meta de ventas en el primer mes de trabajo.</li></ul></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Competencias Técnicas -->
+        <section id="competencias" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-violet-600 animated-element">Competencias Técnicas</h2>
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                    <div class="skill-bar animated-element"><div class="flex justify-between mb-1"><span class="text-base font-medium text-slate-700">Gestión Comercial</span></div><div class="w-full bg-slate-200 rounded-full h-2.5"><div class="bg-violet-500 h-2.5 rounded-full skill-bar-fill" style="width: 95%"></div></div></div>
+                    <div class="skill-bar animated-element"><div class="flex justify-between mb-1"><span class="text-base font-medium text-slate-700">Asesoría Financiera y de Viajes</span></div><div class="w-full bg-slate-200 rounded-full h-2.5"><div class="bg-violet-500 h-2.5 rounded-full skill-bar-fill" style="width: 90%"></div></div></div>
+                    <div class="skill-bar animated-element"><div class="flex justify-between mb-1"><span class="text-base font-medium text-slate-700">Administración de Cartera</span></div><div class="w-full bg-slate-200 rounded-full h-2.5"><div class="bg-violet-500 h-2.5 rounded-full skill-bar-fill" style="width: 98%"></div></div></div>
+                    <div class="skill-bar animated-element"><div class="flex justify-between mb-1"><span class="text-base font-medium text-slate-700">Microsoft Office</span></div><div class="w-full bg-slate-200 rounded-full h-2.5"><div class="bg-violet-500 h-2.5 rounded-full skill-bar-fill" style="width: 85%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Formación -->
+        <section id="formacion" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 text-violet-600 animated-element">Formación Académica</h2>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 w-full sm:w-auto card-hover-effect animated-element"><h3 class="text-xl font-bold text-slate-800">Ingeniería Financiera</h3><p class="text-violet-600">Instituto de Banca y Finanzas Subercaseux</p><p class="text-slate-500">2021 - 2023</p></div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 w-full sm:w-auto card-hover-effect animated-element" style="transition-delay: 100ms;"><h3 class="text-xl font-bold text-slate-800">Técnico Financiero Nivel Superior</h3><p class="text-violet-600">Instituto de Banca y Finanzas Subercaseux</p><p class="text-slate-500">2018 - 2019</p></div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 w-full sm:w-auto card-hover-effect animated-element" style="transition-delay: 200ms;"><h3 class="text-xl font-bold text-slate-800">Técnico en Enfermería</h3><p class="text-violet-600">INACAP, Rancagua</p><p class="text-slate-500">2012 - 2015</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto" class="bg-slate-800 py-16 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold">Hablemos</h2>
+            <p class="mt-4 text-lg text-slate-300 max-w-2xl mx-auto">Estoy disponible para nuevas oportunidades y colaboraciones. Contáctame a través del medio que prefieras.</p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="https://wa.me/56930667621" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-emerald-500 text-white font-bold py-3 px-6 rounded-full hover:bg-emerald-600 transition-all card-hover-effect">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16.75 13.96c.25.13.42.2.46.28.05.09.05.34-.02.64-.07.3-.43.58-.83.73-.24.09-.53.12-.86.04-.4-.1-.83-.26-1.29-.48-.55-.27-1.13-.64-1.73-1.09-.69-.53-1.28-1.15-1.74-1.84-.4-.58-.7-1.23-.83-1.92-.05-.29-.02-.55.06-.78.08-.23.23-.44.4-.6.2-.19.4-.32.55-.4.16-.09.3-.12.4-.12.12 0 .24 0 .36.04.12.04.22.06.33.28.11.22.18.46.22.7.04.24.06.46.02.68-.04.22-.09.43-.19.61-.1.18-.21.34-.33.47l-.15.17c-.09.09-.17.19-.14.3.03.11.26.58.75 1.06.49.48.91.75 1.06.78.15.03.26-.05.35-.14l.17-.15c.13-.12.29-.23.47-.33.18-.1.39-.15.61-.19.22-.04.44-.02.68.02.24.04.48.11.7.22.22.11.24.21.28.33.04.12.04.24.04.36zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.73 0 3.36-.44 4.78-1.22l2.34.78-.8-2.28c.85-1.42 1.34-3.07 1.34-4.88C22 6.48 17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    Contactar por WhatsApp
+                </a>
+                <a href="mailto:vannia_c.cea@live.com" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-violet-600 text-white font-bold py-3 px-6 rounded-full hover:bg-violet-700 transition-all card-hover-effect">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Enviar un Correo
+                </a>
+            </div>
+            <p class="mt-16 text-sm text-slate-400">&copy; 2025 Vania Canales Cea. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animación al hacer scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animated-element').forEach(el => observer.observe(el));
+            document.querySelectorAll('.skill-bar').forEach(bar => observer.observe(bar));
+
+            // Funcionalidad de acordeón para experiencia laboral
+            const experienceHeaders = document.querySelectorAll('.experience-header');
+            experienceHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const details = header.nextElementSibling;
+                    const parent = header.closest('.timeline-item');
+                    
+                    details.classList.toggle('open');
+                    parent.classList.toggle('open');
+                });
+            });
+
+            // Scroll suave para navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+
